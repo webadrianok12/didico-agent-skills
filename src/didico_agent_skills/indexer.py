@@ -150,3 +150,70 @@ def resolve_skill(
 
     rel_path = str(skill.get("path") or "SKILL.md").lstrip("/")
     return repo_dir / rel_path
+
+
+AGENT_TARGETS: dict[str, tuple[str, str]] = {
+    "agy": (".gemini/config/skills", ".gemini/AGENTS.md"),
+    "kiro": (".kiro/skills", ".kiro/steering/agent-skills.md"),
+    "codex": (".codex/skills", ".codex/AGENTS.md"),
+    "claude": (".claude/skills", ".claude/CLAUDE.md"),
+}
+
+BOOTSTRAP_MARKER = "<!-- didico-agent-skills:bootstrap -->"
+BOOTSTRAP_RULE = f"""{BOOTSTRAP_MARKER}
+## Dynamic Agent Skills
+When working on specialized tasks (frontend/UX, API security, browser QA, architecture diagrams), query the skill index on demand:
+`agent-skills search --labels <label1,label2> --min-score 85`
+`agent-skills resolve <skill_id>`
+"""
+
+
+def bootstrap_agents(
+    skills: Iterable[dict[str, Any]],
+    *,
+    targets: Optional[Iterable[str]] = None,
+    home_dir: Optional[Path] = None,
+    cache_dir: Optional[Path] = None,
+    git_runner: Callable[..., None] = _default_git_runner,
+) -> dict[str, list[str]]:
+    """Install default skills and dynamic-discovery rules for agy, kiro, codex, and claude."""
+    home = home_dir if home_dir is not None else Path.home()
+    selected = list(targets) if targets else list(AGENT_TARGETS.keys())
+    if "all" in selected:
+        selected = list(AGENT_TARGETS.keys())
+
+    defaults = query_skills(skills, default_only=True)
+    resolved_dirs: dict[str, Path] = {}
+    for s in defaults:
+        resolved_file = resolve_skill(s, cache_dir=cache_dir, git_runner=git_runner)
+        resolved_dirs[s["id"]] = resolved_file.parent
+
+    summary: dict[str, list[str]] = {}
+    for target in selected:
+        if target not in AGENT_TARGETS:
+            continue
+        skills_rel, rule_rel = AGENT_TARGETS[target]
+        skills_dir = home / skills_rel
+        rule_file = home / rule_rel
+        skills_dir.mkdir(parents=True, exist_ok=True)
+        rule_file.parent.mkdir(parents=True, exist_ok=True)
+
+        installed: list[str] = []
+        for sid, src_dir in resolved_dirs.items():
+            dest = skills_dir / sid
+            if dest.is_symlink() or dest.exists():
+                if dest.is_symlink():
+                    dest.unlink()
+                else:
+                    continue
+            dest.symlink_to(src_dir)
+            installed.append(sid)
+
+        existing_rule = rule_file.read_text(encoding="utf-8") if rule_file.exists() else ""
+        if BOOTSTRAP_MARKER not in existing_rule:
+            prefix = f"{existing_rule.rstrip()}\n\n" if existing_rule.strip() else ""
+            rule_file.write_text(prefix + BOOTSTRAP_RULE, encoding="utf-8")
+
+        summary[target] = installed
+
+    return summary

@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .indexer import load_registry, query_skills, resolve_skill
+from .indexer import AGENT_TARGETS, bootstrap_agents, load_registry, query_skills, resolve_skill
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -24,6 +24,13 @@ def main(argv: list[str] | None = None) -> int:
 
     p_resolve = sub.add_parser("resolve", help="Clone/refresh a skill and print its local file path.")
     p_resolve.add_argument("skill_id")
+
+    p_boot = sub.add_parser("bootstrap", help="Install default skills and dynamic-discovery rules for AI agents.")
+    p_boot.add_argument(
+        "--target",
+        default="all",
+        help=f"Comma-separated targets ({', '.join(AGENT_TARGETS.keys())}, or all).",
+    )
 
     args = parser.parse_args(argv)
     skills = load_registry(args.registry)
@@ -48,6 +55,12 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"Skill '{args.skill_id}' not found in registry.")
         path = resolve_skill(match)
         print(str(path))
+        return 0
+
+    if args.cmd == "bootstrap":
+        targets = [t.strip().lower() for t in args.target.split(",") if t.strip()]
+        summary = bootstrap_agents(skills, targets=targets)
+        print(json.dumps(summary, indent=2))
         return 0
 
     return 1

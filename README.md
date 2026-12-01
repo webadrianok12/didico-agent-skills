@@ -26,6 +26,9 @@ agent-skills search --category QA --subcategory Tools
 
 # Resolve a skill to a local cached file path
 agent-skills resolve archify
+
+# Bootstrap default skills + dynamic discovery rules for agy, kiro, codex, and claude
+agent-skills bootstrap --target all
 ```
 
 ## Python SDK

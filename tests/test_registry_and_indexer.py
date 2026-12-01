@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from didico_agent_skills.indexer import (
+    bootstrap_agents,
     load_registry,
     query_skills,
     resolve_skill,
@@ -103,3 +104,54 @@ def test_resolve_skill_uses_ttl_cache_without_network(tmp_path: Path):
     p2 = resolve_skill(skill, cache_dir=tmp_path, ttl_seconds=3600, git_runner=fake_git)
     assert p2 == p1
     assert len(calls) == 1
+
+
+def test_bootstrap_agents_installs_defaults_and_rules_idempotently(tmp_path: Path):
+    def fake_git(args: list[str], cwd=None):
+        if args[1] == "clone":
+            target = Path(args[-1])
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "SKILL.md").write_text("# Default Skill", encoding="utf-8")
+
+    skills = [
+        {
+            "id": "tdd",
+            "name": "TDD",
+            "category": "Engineering",
+            "subcategory": "Testing",
+            "score": 96,
+            "labels": ["tdd"],
+            "description": "TDD workflow.",
+            "repo": "https://github.com/example/tdd",
+            "path": "SKILL.md",
+            "default": True,
+        },
+        {
+            "id": "extra",
+            "name": "Extra",
+            "category": "QA",
+            "subcategory": "Tools",
+            "score": 90,
+            "labels": ["qa"],
+            "description": "Non-default skill.",
+            "repo": "https://github.com/example/extra",
+            "path": "SKILL.md",
+            "default": False,
+        },
+    ]
+
+    home = tmp_path / "home"
+    cache = tmp_path / "cache"
+    summary = bootstrap_agents(skills, targets=["agy", "kiro", "codex", "claude"], home_dir=home, cache_dir=cache, git_runner=fake_git)
+    assert set(summary.keys()) == {"agy", "kiro", "codex", "claude"}
+    assert (home / ".gemini/config/skills/tdd").is_symlink()
+    assert (home / ".kiro/skills/tdd").is_symlink()
+    assert (home / ".codex/skills/tdd").is_symlink()
+    assert (home / ".claude/skills/tdd").is_symlink()
+    assert not (home / ".gemini/config/skills/extra").exists()
+    assert "agent-skills search" in (home / ".claude/CLAUDE.md").read_text(encoding="utf-8")
+
+    # Idempotent second run does not duplicate bootstrap rule
+    bootstrap_agents(skills, targets=["claude"], home_dir=home, cache_dir=cache, git_runner=fake_git)
+    claude_md = (home / ".claude/CLAUDE.md").read_text(encoding="utf-8")
+    assert claude_md.count("didico-agent-skills:bootstrap") == 1
