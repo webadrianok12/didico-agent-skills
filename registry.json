@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-01",
+  "skills": [
+    {
+      "id": "obscura",
+      "name": "Obscura",
+      "category": "QA",
+      "subcategory": "Tools",
+      "score": 92,
+      "labels": ["browser", "headless", "scraping", "cdp", "automation"],
+      "description": "Lightweight Rust + V8 headless browser exposing CDP for fast DOM/JS automation and web scraping.",
+      "repo": "https://github.com/h4ckf0r0day/obscura",
+      "path": "README.md",
+      "track": "main",
+      "default": false
+    },
+    {
+      "id": "archify",
+      "name": "Archify",
+      "category": "Architecture",
+      "subcategory": "Diagrams",
+      "score": 94,
+      "labels": ["architecture", "diagrams", "mermaid", "erd", "workflow"],
+      "description": "Generates validated interactive HTML architecture, sequence, ERD, and workflow diagrams from specs or code.",
+      "repo": "https://github.com/tt-a1i/archify",
+      "path": "archify/SKILL.md",
+      "track": "main",
+      "default": false
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI/UX Pro Max",
+      "category": "Frontend",
+      "subcategory": "UX/UI",
+      "score": 95,
+      "labels": ["frontend", "ux", "ui", "design-system", "accessibility", "responsive"],
+      "description": "UI/UX design intelligence covering 119 UX guidelines, typography, color palettes, accessibility, and responsive layouts.",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "path": "SKILL.md",
+      "track": "main",
+      "default": false
+    },
+    {
+      "id": "ui-styling",
+      "name": "UI Styling",
+      "category": "Frontend",
+      "subcategory": "Styling",
+      "score": 89,
+      "labels": ["frontend", "ui", "tailwind", "shadcn", "css", "dark-mode"],
+      "description": "Accessible UI component patterns with Tailwind CSS, Radix/shadcn primitives, responsive layouts, and theming.",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "path": "SKILL.md",
+      "track": "main",
+      "default": false
+    },
+    {
+      "id": "modern-web-guidance",
+      "name": "Modern Web Guidance",
+      "category": "Frontend",
+      "subcategory": "Standards",
+      "score": 91,
+      "labels": ["frontend", "html", "css", "accessibility", "forms", "web"],
+      "description": "Modern HTML, CSS, DOM, dialog/popover, form validation, and Core Web Vitals best practices.",
+      "repo": "https://github.com/webadrianok12/didico-agent-skills",
+      "path": "README.md",
+      "track": "main",
+      "default": false
+    },
+    {
+      "id": "test-driven-development",
+      "name": "Test-Driven Development",
+      "category": "Engineering",
+      "subcategory": "Testing",
+      "score": 96,
+      "labels": ["tdd", "testing", "qa", "unit-tests", "refactoring"],
+      "description": "Red-green-refactor workflow requiring failing tests before implementation and strict verification.",
+      "repo": "https://github.com/webadrianok12/didico-agent-skills",
+      "path": "README.md",
+      "track": "main",
+      "default": true
+    },
+    {
+      "id": "debugging-and-error-recovery",
+      "name": "Systematic Debugging",
+      "category": "Engineering",
+      "subcategory": "Debugging",
+      "score": 93,
+      "labels": ["debugging", "root-cause", "errors", "qa", "diagnostics"],
+      "description": "Systematic root-cause debugging methodology for failing tests, broken builds, and runtime regressions.",
+      "repo": "https://github.com/webadrianok12/didico-agent-skills",
+      "path": "README.md",
+      "track": "main",
+      "default": true
+    },
+    {
+      "id": "api-security-testing",
+      "name": "API Security Testing",
+      "category": "Security",
+      "subcategory": "API",
+      "score": 94,
+      "labels": ["api", "security", "owasp", "curl", "pentest", "auth"],
+      "description": "OWASP API Top 10 security testing covering BOLA/IDOR, auth flaws, injection, and PoC verification.",
+      "repo": "https://github.com/usestrix/strix",
+      "path": "README.md",
+      "track": "main",
+      "default": false
+    }
+  ]
+}
