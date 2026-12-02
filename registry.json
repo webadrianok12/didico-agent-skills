@@ -26,7 +26,7 @@
       "repo": "https://github.com/YourAverageTechBro/agent-debugging-skill",
       "path": "SKILL.md",
       "track": "main",
-      "default": false
+      "default": true
     },
     {
       "id": "archify",
