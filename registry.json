@@ -16,6 +16,19 @@
       "default": false
     },
     {
+      "id": "agent-debugging",
+      "name": "Agent Debugging",
+      "category": "QA",
+      "subcategory": "Debugging",
+      "score": 94,
+      "labels": ["qa", "debugging", "e2e", "proof-report", "playwright", "staging"],
+      "description": "End-to-end debugging & QA skill: reproduce bugs on real production data, fix forward, prove in the running app with before/after screenshots and video, and deliver a Proof Report.",
+      "repo": "https://github.com/YourAverageTechBro/agent-debugging-skill",
+      "path": "SKILL.md",
+      "track": "main",
+      "default": false
+    },
+    {
       "id": "archify",
       "name": "Archify",
       "category": "Architecture",
